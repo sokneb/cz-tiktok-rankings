@@ -1,7 +1,7 @@
 // Konfigurace backendu. Prázdné = demo režim (hlasy jen v prohlížeči).
 const CONFIG = { SUPABASE_URL: "", SUPABASE_KEY: "" };
 
-// Ukázková sestava: jen tvůrci 18+. Ben ji přepíše. id = trvalý klíč (na něm visí hlasy), neměnit.
+// Ukázková sestava: veřejní TikTok tvůrci. Ben ji přepíše. id = trvalý klíč (na něm visí hlasy), neměnit.
 const TVURCI = [
   { k: "mainstream", id: "kovy", jm: "Kovy", h: "@kovy" },
   { k: "mainstream", id: "jirka-kral", jm: "Jirka Král", h: "@jirkakral" },
@@ -15,7 +15,7 @@ const TVURCI = [
   { k: "hudba", id: "viktor-sheen", jm: "Viktor Sheen", h: "@viktorsheen" },
   { k: "hudba", id: "yzomandias", jm: "Yzomandias", h: "@yzomandias" },
   { k: "mainstream", id: "agata", jm: "Agáta Hanychová", h: "@agatahanychova" },
-  // Bizár liga: Ben doplní handle a ověří 18+ (bez ověření nespouštět)
+  // Bizár liga: handle "@?" = chybí, do veřejné verze se nedostane
 ];
 
 // Ligy (filtr žebříčku). Bitvy jsou napříč ligami.
