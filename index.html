@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficiální žebříček CZ TikToku</title>
+<meta name="description" content="Oficiální asociace CZ TikToku. Týdenní žebříček aury, bitvy 1v1, breaking news a lexikon. Parodie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#151517;--line:#2a2a2e;--ink:#f3f0e8;--mut:#9a968c;--gold:#e9c46a;--red:#ff3b3b;--up:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);z-index:5}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.seal{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:Anton,sans-serif;font-size:20px;font-weight:400;line-height:1}
+.brand small{color:var(--gold);font-size:12px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mut);font-weight:600;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a.on{color:var(--bg);background:var(--gold)}
+.ticker{background:var(--red);color:#fff;font-weight:800;font-size:14px;overflow:hidden;white-space:nowrap}
+.ticker span{display:inline-block;padding:6px 0;animation:t 40s linear infinite}
+@keyframes t{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
+section{display:none;padding:28px 0 60px}section.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:24px}
+.hero h1{font-size:clamp(40px,7vw,76px)}
+.hero p{color:var(--mut);margin:10px 0 0}
+.stamp{color:var(--gold);font-weight:800;font-size:13px;border:1px solid var(--gold);border-radius:99px;padding:4px 10px;display:inline-block;margin-bottom:12px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.pod.p1{border-color:var(--gold);padding-top:24px}
+.pod .n{font-family:Anton,sans-serif;font-size:34px;color:var(--gold)}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:22px;color:#111;margin:0 auto 8px}
+.row{display:grid;grid-template-columns:44px 48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.row .av{width:44px;height:44px;font-size:18px;margin:0}
+.rk{font-family:Anton,sans-serif;font-size:26px;text-align:center}
+.nm b{display:block}.nm small{color:var(--mut)}
+.mv{font-weight:800;font-size:14px;text-align:right}.mv.u{color:var(--up)}.mv.d{color:var(--red)}
+.elo{color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;margin-top:20px}
+.fighter{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:28px 16px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s,border-color .15s}
+.fighter:hover,.fighter:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none}
+.fighter .av{width:110px;height:110px;font-size:44px}
+.fighter h2{font-size:clamp(24px,4vw,36px)}
+.fighter .t{color:var(--gold);font-weight:600;margin-top:4px}
+.fighter.win{border-color:var(--up)}.fighter.lose{opacity:.35}
+.vs{font-family:Anton,sans-serif;font-size:42px;color:var(--red);align-self:center}
+.bar{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:16px;flex-wrap:wrap;gap:8px}
+.skip{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;min-height:44px}
+.news{display:grid;gap:12px;margin-top:20px}
+.art{background:var(--panel);border-left:4px solid var(--red);border-radius:10px;padding:16px}
+.art small{color:var(--red);font-weight:800}
+.art h2{font-size:26px;margin:6px 0}
+.art p{margin:0;color:#cfcac0}
+.lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:20px}
+.lex div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lex b{font-family:Anton,sans-serif;font-size:22px;font-weight:400;color:var(--gold)}
+form{display:grid;gap:12px;max-width:520px;margin-top:20px}
+input,select{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+button.go{background:var(--gold);color:#111;font-weight:800;border:0;border-radius:10px;padding:12px;font-size:16px;cursor:pointer;min-height:44px}
+label{display:grid;gap:6px;font-weight:600}
+.ok{color:var(--up);font-weight:600}
+.ligy{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.liga{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}.liga.on{background:var(--gold);color:#111;border-color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0 40px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.arena{grid-template-columns:1fr}.vs{text-align:center;font-size:30px}.fighter{padding:18px 12px}.fighter .av{width:76px;height:76px;font-size:30px}.row{grid-template-columns:34px 44px minmax(0,1fr) auto;gap:8px;padding:10px 4px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e9c46a" stroke-width="2"/><circle cx="20" cy="20" r="13" fill="#e9c46a"/><text x="20" y="25" text-anchor="middle" font-family="Anton" font-size="13" fill="#111">CZ</text></svg>
+  <div class="brand"><b>ŽEBŘÍČEK CZ TIKTOKU</b><small>Oficiální asociace · ověřeno</small></div>
+  <nav id="nav">
+   <a href="#zebricek">Žebříček</a><a href="#bitva">Bitva</a><a href="#news">News</a><a href="#lexikon">Lexikon</a><a href="#prihlaska">Navrhni</a>
+  </nav>
+ </div>
+ <div class="ticker"><span id="tick"></span></div>
+</header>
+
+<main class="wrap">
+ <section id="zebricek">
+  <div class="hero">
+   <div>
+    <span class="stamp" id="cyklus">Cyklus 1</span>
+    <h1>Oficiální žebříček aury CZ TikToku</h1>
+    <p>Autoritativní týdenní pořadí nejvlivnějších postav české a slovenské TikTok scény. Pořadí určuje lid v bitvách. Asociace pouze razítkuje.</p>
+   </div>
+   <div class="podium" id="podium"></div>
+  </div>
+  <div class="ligy" id="ligy"></div>
+  <div id="list"></div>
+  <p class="note" id="rezim"></p>
+  <p class="note">Parodie. Hodnotí se aura a vibe, ne vzhled ani člověk. Jen tvůrci 18+. Kdo chce ze žebříčku pryč, napiše a hned zmizí.</p>
+ </section>
+
+ <section id="bitva">
+  <span class="stamp">Bitva o auru</span>
+  <h1 style="font-size:clamp(34px,6vw,60px)">Kdo má víc aury?</h1>
+  <div class="arena" id="arena"></div>
+  <div class="bar"><span id="pocet">Tvoje hlasy: 0</span><button class="skip" id="skip">Nevím, další dvojice</button></div>
+ </section>
+
+ <section id="news">
+  <span class="stamp">Zpravodajství asociace</span>
+  <h1 style="font-size:clamp(34px,6vw,60px)">Breaking news</h1>
+  <div class="news" id="clanky"></div>
+ </section>
+
+ <section id="lexikon">
+  <span class="stamp">Úřední slovník</span>
+  <h1 style="font-size:clamp(34px,6vw,60px)">Lexikon CZ TikToku</h1>
+  <div class="lex" id="lex"></div>
+ </section>
+
+ <section id="prihlaska">
+  <span class="stamp">Žádost o zařazení</span>
+  <h1 style="font-size:clamp(34px,6vw,60px)">Navrhni tvůrce</h1>
+  <p class="note">Asociace žádost posoudí na příštím zasedání. Jen tvůrci 18+.</p>
+  <form id="form">
+   <label>Jméno nebo přezdívka <input id="f_jm" required maxlength="40"></label>
+   <label>TikTok handle <input id="f_h" required maxlength="30" placeholder="@handle"></label>
+   <label>Proč má auru <input id="f_p" maxlength="120"></label>
+   <button class="go">Odeslat asociaci</button>
+   <p id="f_ok" class="ok" hidden>Přijato. Asociace zasedne.</p>
+  </form>
+ </section>
+</main>
+
+<footer><div class="wrap">Oficiální asociace CZ TikToku je parodie a nemá nic společného s TikTokem ani s uvedenými tvůrci. Pořadí vzniká hlasováním návštěvníků.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
