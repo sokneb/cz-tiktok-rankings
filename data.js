@@ -52,3 +52,24 @@ const NEWS_SABLONY = {
     "Nový rekord: návštěvníci odevzdali {v} hlasů. Asociace děkuje lidu.",
     "Úřední upozornění: ztráta aury není důvod k odhlášení z TikToku."],
 };
+
+// Adresa webu na sdílených kartách (bez https://)
+const WEB = "sokneb.github.io/cz-tiktok-rankings";
+
+// Vyznamenání na certifikátu: asociace je přiděluje losem podle cyklu. Jen o asociaci a aure, nic o lidech.
+const VYZNAMENANI = ["Řád zlatého stitchu II. třídy", "Čestné uznání za klid v komentářích", "Medaile za zásluhy o FYP",
+  "Stříbrná pečeť algoritmu", "Plaketa za udržení aury v pondělí", "Řád neochvějného vibu", "Diplom za přežití trendu",
+  "Záslužný kříž duetu", "Úřední pochvala za nulový cringe", "Bronzová hvězda live streamu"];
+
+// Denní hook nahoře ("kdo je dnes nahoře"). Rodově neutrální: jen přítomný čas a podstatná jména.
+// {jm} = jméno (doplní se odkaz), {d} = počet míst, {den} = den cyklu.
+const HOOK_SABLONY = {
+  lidr: ["Na trůnu sedí {jm}. Ostatní mají do půlnoci čas to změnit.",
+    "{jm} vládne žebříčku. Opozice svolává krizový štáb.",
+    "Den {den} cyklu: korunu drží {jm}. Asociace nervózně razítkuje.",
+    "Vrchol patří {jm}. Zatím.",
+    "{jm} je na čele a asociace to nese statečně."],
+  skok: ["Raketa dne: {jm}, +{d} míst.", "Skok dne: {jm} letí o {d} pozic nahoru.", "{jm} +{d}. Asociace prověřuje, jestli je to vůbec legální."],
+  pad: ["Pád dne: {jm}, -{d} míst. Fanoušci, je čas jednat.", "{jm} -{d}. Aura v nouzovém režimu.", "Krize dne: {jm} ztrácí {d} pozic."],
+  klid: ["Žebříček se ani nehnul. Asociace podezírá lid z lenosti.", "Klid před bouří. Jeden hlas může všechno změnit.", "Bez pohybu. Asociace čeká na tvůj hlas."],
+};

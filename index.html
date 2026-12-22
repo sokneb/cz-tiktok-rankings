@@ -26,7 +26,43 @@ nav a.on{color:var(--bg);background:var(--gold)}
 .ticker span{display:inline-block;padding:6px 0;animation:t 40s linear infinite}
 @keyframes t{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
-section{display:none;padding:28px 0 60px}section.on{display:block}
+section{display:none;padding:28px 0 60px;scroll-margin-top:calc(var(--hh,120px) + 8px)}section.on{display:block}
+html{scroll-padding-top:calc(var(--hh,120px) + 8px)}
+.hook{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px}
+.hook b{color:var(--gold);font-size:17px;text-transform:uppercase;white-space:nowrap}
+.hook span{flex:1 1 320px}.hook i{color:var(--mut);font-style:normal}
+.hook a{color:var(--ink);font-weight:800;text-decoration-color:var(--gold);text-underline-offset:3px}
+.hook a.hookgo{background:var(--red);color:#fff;text-decoration:none;border-radius:8px;padding:8px 14px;min-height:40px;display:flex;align-items:center}
+a.pod{display:block;text-decoration:none;color:inherit}
+a.nm{text-decoration:none}a.nm:hover b{text-decoration:underline;text-decoration-color:var(--gold)}
+.rr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cert{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 10px;font:700 13px Inter,sans-serif;cursor:pointer;min-height:36px;white-space:nowrap}
+.sm{min-height:40px;padding:8px 14px;font-size:14px}
+#posledni{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#posledni[hidden],#fanbar[hidden]{display:none}
+.pb{display:flex;gap:8px;flex-wrap:wrap}
+#fanbar{margin-top:14px;color:var(--gold);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.h1s{font-size:clamp(34px,7vw,64px);overflow-wrap:anywhere}.h2s{font-size:28px;margin-top:32px}
+.intro{color:var(--mut);max-width:640px;margin:4px 0 20px}
+.spis{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:24px}
+.spis-l{text-align:center}.av.big{width:140px;height:140px;font-size:56px}
+.rkbig{font-size:72px;color:var(--gold);line-height:1;margin-top:10px}
+.tit{color:var(--gold);font-weight:800;font-size:20px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.stats small{color:var(--mut);display:block;font-size:12px;font-weight:600;text-transform:uppercase}
+.stats b{font-size:26px;font-weight:400;display:block;overflow-wrap:anywhere}.stats b.u{color:var(--up)}.stats b.d{color:var(--red)}
+.akce{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.akce .go{padding:12px 18px}
+.btnl{display:inline-flex;align-items:center;text-decoration:none;padding:12px 18px}
+.hist{list-style:none;padding:0;margin:12px 0 0;max-width:420px}
+.hist li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.hist b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{display:grid;gap:12px;justify-items:center;max-width:100%}
+.mbox img{max-height:72vh;max-width:100%;border-radius:12px;border:1px solid var(--line);aspect-ratio:9/16;background:#000}
+.mbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mbtn a{text-decoration:none;display:inline-flex;align-items:center}
+.mbox .note{margin:0;text-align:center}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:24px}
 .hero h1{font-size:clamp(40px,7vw,76px)}
 .hero p{color:var(--mut);margin:10px 0 0}
@@ -68,7 +104,8 @@ label{display:grid;gap:6px;font-weight:600}
 .ok{color:var(--up);font-weight:600}
 .ligy{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.liga{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}.liga.on{background:var(--gold);color:#111;border-color:var(--gold)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0 40px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.arena{grid-template-columns:1fr}.vs{text-align:center;font-size:30px}.fighter{padding:18px 12px}.fighter .av{width:76px;height:76px;font-size:30px}.row{grid-template-columns:34px 44px minmax(0,1fr) auto;gap:8px;padding:10px 4px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.arena{grid-template-columns:1fr}.vs{text-align:center;font-size:30px}.fighter{padding:18px 12px}.fighter .av{width:76px;height:76px;font-size:30px}.row{grid-template-columns:34px 44px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.spis{grid-template-columns:1fr;padding:18px}.spis-r{text-align:center}.akce,.stats{justify-content:center}.hist{max-width:none}.hook{font-size:14px;padding:10px 12px;margin-top:10px}.hook b{font-size:15px}.hook span{flex-basis:100%}.hook a.hookgo{min-height:36px;padding:6px 12px}}
+body[data-s=bitva] .hook{display:none}
 </style>
 </head>
 <body>
@@ -84,6 +121,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
 </header>
 
 <main class="wrap">
+ <div class="hook" id="hook" aria-live="polite"></div>
  <section id="zebricek">
   <div class="hero">
    <div>
@@ -103,8 +141,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
   <span class="stamp">Bitva o auru</span>
   <h1 style="font-size:clamp(34px,6vw,60px)">Kdo má víc aury?</h1>
   <div class="arena" id="arena"></div>
+  <div id="fanbar" hidden></div>
+  <div id="posledni" hidden></div>
   <div class="bar"><span id="pocet">Tvoje hlasy: 0</span><button class="skip" id="skip">Nevím, další dvojice</button></div>
  </section>
+
+ <section id="tvurce"></section>
 
  <section id="news">
   <span class="stamp">Zpravodajství asociace</span>
@@ -131,6 +173,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
   </form>
  </section>
 </main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Sdílená karta">
+ <div class="mbox">
+  <img id="m_img" alt="Náhled karty k sdílení">
+  <div class="mbtn"><button class="go" id="m_share" hidden>Sdílet</button><a class="skip" id="m_dl" href="#" download>Stáhnout PNG</a><button class="skip" id="m_x">Zavřít</button></div>
+  <p class="note">Formát 9:16, rovnou do TikToku jako fotka nebo story.</p>
+ </div>
+</div>
 
 <footer><div class="wrap">Oficiální asociace CZ TikToku je parodie a nemá nic společného s TikTokem ani s uvedenými tvůrci. Pořadí vzniká hlasováním návštěvníků.</div></footer>
 
